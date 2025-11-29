@@ -8,4 +8,4 @@ client:
 run: server client
 
 stop:
-	@fuser -k ${PORT}/tcp
+	@fuser -k ${PORT}/tcp 

@@ -16,16 +16,18 @@ func main() {
 	if err != nil {
 		return
 	}
+
 	defer func() {
 		conn.Close()
+		defer cancel()
 	}()
-	defer cancel()
 
 	pc := proto.NewProductsClient(conn)
 
 	filter := &proto.Filter{
 		Category: "smartphone",
 	}
+
 	productSt, err := pc.GetProducts(ctx, filter)
 	if err != nil {
 		return
@@ -39,6 +41,7 @@ func main() {
 		if err != nil {
 			return
 		}
+
 		fmt.Println(product)
 
 	}

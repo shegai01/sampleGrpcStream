@@ -13,6 +13,7 @@ type Server struct {
 
 func NewProductsServer() Server {
 	s := Server{}
+
 	s.Products = []*proto.Product{
 		{
 			Price:    1000,
@@ -45,6 +46,7 @@ func NewProductsServer() Server {
 			Category: "smartphone",
 		},
 	}
+
 	return s
 }
 
@@ -55,6 +57,7 @@ func (s Server) GetProducts(proto *proto.Filter, stream proto.Products_GetProduc
 			if err != nil {
 				return err
 			}
+
 			time.Sleep(time.Second * 1)
 		}
 	}

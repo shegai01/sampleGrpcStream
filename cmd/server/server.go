@@ -22,6 +22,7 @@ func main() {
 	s := grpc.NewServer()
 	server := handlers.NewProductsServer()
 	proto.RegisterProductsServer(s, &server)
+
 	if err := s.Serve(lis); err != nil {
 		log.Fatalln("s.Serve(lis)", err)
 	}
