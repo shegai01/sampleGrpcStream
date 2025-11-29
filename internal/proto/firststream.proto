@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option go_package="github.com/shegai01/sampleGrpcStream/proto;proto";
+
+package product;
+
+service Products {
+ rpc GetProducts (Filter) returns (stream Product) {}
+}
+
+message Product {
+ int32 Price = 1;
+ string Name = 2;
+ string Category = 3;
+}
+
+message Filter {
+ string Category = 1;
+}
